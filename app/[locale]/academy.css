@@ -106,7 +106,7 @@ html[lang=ar] .academy-site{font-family:"Readex Pro Variable","IBM Plex Sans Ara
 .academy-site .editorial-hero h1,.academy-site .editorial-hero .editorial-lead,.academy-site .editorial-hero .crumbs,.academy-site .editorial-hero .crumbs a{color:white!important}
 .academy-site .editorial-hero .editorial-image{opacity:.18}
 .academy-site .fy-head h2,.academy-site .fy-company-overview-text h2{color:var(--ac-navy)}
-.academy-site .fy-button,.academy-site .callout .button{border-radius:5px!important}
+.academy-site .fy-button,.academy-site .callout .button{border-radius:999px!important}
 .academy-site .fy-section,.academy-site .sx-services-page{background:#fff}
 /* Reveal enhancement is enabled by AcademyMotion; content is visible by default. */
 html.academy-contrast .academy-site{--ac-navy:#080b12;--ac-ink:#080b12;--ac-gold:#f3c542;--ac-body:#000}
@@ -194,3 +194,17 @@ html.academy-contrast .academy-site{--ac-navy:#080b12;--ac-ink:#080b12;--ac-gold
 [dir=rtl] .academy-service-card .academy-service-arrow{align-self:flex-end}
 @media(max-width:900px){.academy-site .academy-company-mark{display:none}}
 @media(max-width:900px){.academy-site .academy-tools .academy-search-toggle,.academy-site .academy-header .academy-search{display:none}}
+/* Unified half-round button ends throughout the public site. */
+.academy-site :is(button,.button,.fy-button,.academy-button,.academy-hero-actions a,.fy-detail,.pagination a,.academy-language,.news-share-icon){border-radius:999px!important}
+@media(max-width:900px){
+  .academy-site .academy-top-inner{direction:rtl;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px}
+  .academy-site .academy-top-contact{gap:clamp(5px,2vw,12px);flex-shrink:0;white-space:nowrap}
+  .academy-site .academy-tools{flex-shrink:0;margin-inline-start:auto;direction:rtl}
+  .academy-site .academy-language{white-space:nowrap}
+}
+@media(max-width:360px){
+  .academy-site .academy-top-inner{width:94%;gap:5px}
+  .academy-site .academy-top-contact{font-size:10px;gap:5px}
+  .academy-site .academy-top-contact a{gap:3px}
+  .academy-site .academy-top-contact svg{width:11px}
+}
