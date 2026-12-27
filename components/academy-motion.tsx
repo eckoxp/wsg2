@@ -37,6 +37,8 @@ export function AcademyMotion(){
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const desktop=matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
     let generation=0;
+    const encountered=new WeakSet<HTMLElement>();
+    let heroPlayed=false;
     let dispose:()=>void=()=>{};
     const initialize=()=>{
       const current=++generation;
@@ -48,7 +50,7 @@ export function AcademyMotion(){
         if(current!==generation||reduced.matches||!root.isConnected)return;
         gsap.registerPlugin(ScrollTrigger);
         const rich=desktop.matches;
-        const seen=new WeakSet<HTMLElement>();
+        const seen=encountered;
         const registered=new WeakSet<HTMLElement>();
         const parallaxRegistered=new WeakSet<HTMLElement>();
         const marked=new Set<HTMLElement>();
@@ -61,6 +63,7 @@ export function AcademyMotion(){
         const register=(el:HTMLElement,fn:()=>void)=>{
           if(registered.has(el)||!eligible(el))return;
           registered.add(el);
+          if(seen.has(el)){mark(el);return;}
           const r=el.getBoundingClientRect();
           if(r.bottom<=0||r.top<innerHeight*.83){mark(el);return;}
           ctx.add(()=>ScrollTrigger.create({trigger:el,start:'top 96%',once:true,onEnter:()=>{
@@ -121,6 +124,7 @@ export function AcademyMotion(){
           const below:HTMLElement[]=[];
           cards.forEach(el=>{
             registered.add(el);
+            if(seen.has(el)){mark(el);return;}
             const r=el.getBoundingClientRect();
             if(r.bottom<=0){mark(el);return;}
             if(r.top<innerHeight*.83){
@@ -142,13 +146,25 @@ export function AcademyMotion(){
         };
         // The hero is visible on arrival; apply only a gentle, non-blocking entrance.
         const hero=root.querySelector<HTMLElement>('.academy-hero');
-        if(hero&&visible(hero,0)&&scrollY<120){
+        if(hero&&!heroPlayed&&visible(hero,0)&&scrollY<120){
+          heroPlayed=true;
           const lines=[...hero.querySelectorAll<HTMLElement>('.academy-hero-line')];
           const copy=[...hero.querySelectorAll<HTMLElement>('.academy-hero-copy p,.academy-hero-actions')];
           ctx.add(()=>{
             if(lines.length)gsap.fromTo(lines,{y:rich?16:8,opacity:.79,clipPath:'inset(0 0 10% 0)'},{y:0,opacity:1,clipPath:'inset(0 0 0% 0)',duration:rich?1.10:.64,stagger:.12,ease:'power4.out',clearProps:'transform,opacity,clipPath'});
             if(copy.length)gsap.fromTo(copy,{y:rich?13:7,opacity:.82},{y:0,opacity:1,duration:rich?.88:.58,delay:.12,stagger:.10,ease,clearProps:'transform,opacity'});
           });
+        }
+        if(!hero&&!heroPlayed&&scrollY<120){
+          const title=root.querySelector<HTMLElement>('.editorial-copy h1');
+          const intro=root.querySelector<HTMLElement>('.editorial-lead');
+          if(title&&visible(title,0)){
+            heroPlayed=true;
+            ctx.add(()=>{
+              gsap.fromTo(title,{y:rich?13:7,opacity:.82,clipPath:'inset(0 0 8% 0)'},{y:0,opacity:1,clipPath:'inset(0 0 0% 0)',duration:rich?.95:.58,ease:'power4.out',clearProps:'transform,opacity,clipPath'});
+              if(intro)gsap.fromTo(intro,{y:8,opacity:.85},{y:0,opacity:1,duration:rich?.8:.5,delay:.10,ease,clearProps:'transform,opacity'});
+            });
+          }
         }
         scan(true);
         function refresh(){if(refreshFrame)return;refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;if(active)ScrollTrigger.refresh();});}
@@ -172,9 +188,10 @@ export function AcademyMotion(){
       }).catch(()=>{if(current===generation)root.dataset.wsgMotion='fallback';});
     };
     reduced.addEventListener('change',initialize);
+    desktop.addEventListener('change',initialize);
     // No Lenis on this variant: native input is preserved and scroll-scrubbing uses ScrollTrigger.
     initialize();
-    return()=>{++generation;reduced.removeEventListener('change',initialize);dispose();delete root.dataset.wsgMotion;};
+    return()=>{++generation;reduced.removeEventListener('change',initialize);desktop.removeEventListener('change',initialize);dispose();delete root.dataset.wsgMotion;};
   },[pathname]);
   return null;
 }

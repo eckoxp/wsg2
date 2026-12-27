@@ -33,7 +33,7 @@ test('homepage reveal triggers, single-pass entrance and native video',async({pa
  await page.evaluate(()=>{const el=document.querySelector('#services .academy-service-card');window.scrollTo({top:el!.getBoundingClientRect().top+scrollY-innerHeight*.74,behavior:'instant'});});
  await expect(card).toHaveAttribute('data-wsg-seen','true');
  await expect.poll(()=>card.evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
- const state=await card.evaluate(el=>({translate:getComputedStyle(el).translate,opacity:getComputedStyle(el).opacity}));expect(['none','0px','0px 0px']).toContain(state.translate);
+ await expect.poll(()=>card.evaluate(el=>['none','0px','0px 0px'].includes(getComputedStyle(el).translate))).toBe(true);
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  await page.evaluate(()=>{const el=document.querySelector('#services .academy-service-card');window.scrollTo({top:el!.getBoundingClientRect().top+scrollY-innerHeight*.70,behavior:'instant'});});
  await expect(card).toHaveAttribute('data-wsg-seen','true');expect(await card.evaluate(el=>getComputedStyle(el).opacity)).toBe('1');

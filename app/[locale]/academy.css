@@ -175,18 +175,20 @@ html.academy-contrast .academy-site{--ac-navy:#080b12;--ac-ink:#080b12;--ac-gold
 /* Premium service cards; click target and hover are independent of scroll motion. */
 .academy-hero-line{display:block}
 .academy-services .academy-card-grid{gap:24px;align-items:stretch;touch-action:pan-y}
-.academy-services .academy-service-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#FAF8F3;padding:32px 32px 82px;border:1px solid transparent;border-radius:12px;cursor:pointer;color:var(--ac-ink);box-shadow:none;height:100%;transition:transform .4s cubic-bezier(.22,1,.36,1),background .4s ease,border-color .4s ease;touch-action:pan-y}
+.academy-services .academy-service-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#FAF8F3;padding:32px;border:1px solid transparent;border-radius:12px;cursor:pointer;color:var(--ac-ink);box-shadow:none;height:100%;transition:transform .4s cubic-bezier(.22,1,.36,1),background .4s ease,border-color .4s ease;touch-action:pan-y}
 .academy-services .academy-service-card .academy-service-icon{margin:0 0 23px;width:86px;height:86px;display:grid;place-items:center;background:#f2ebdd;color:#9b753a;border-radius:9px;transition:background .4s ease;pointer-events:none}
 .academy-services .academy-service-card .academy-card-copy{padding:0;gap:14px;flex:1}
 .academy-services .academy-service-card .academy-card-copy h3{font-size:20px;line-height:1.5;margin:0;color:var(--ac-ink)}
 .academy-site .academy-services .academy-service-card .academy-card-copy p{min-height:0;font-size:15px;line-height:1.8;margin:0;color:var(--ac-body)}
-.academy-service-arrow{position:absolute;left:32px;bottom:32px;background:transparent;color:#a47c40;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .4s cubic-bezier(.22,1,.36,1),color .4s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+.academy-service-arrow{position:static;align-self:flex-start;flex-shrink:0;margin-top:24px;background:transparent;color:#a47c40;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .4s cubic-bezier(.22,1,.36,1),color .4s ease,transform .4s cubic-bezier(.22,1,.36,1)}
 .academy-service-arrow svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .academy-services .academy-service-card:focus-visible{outline:2px solid #d9b476;outline-offset:4px;border-color:#d9b476;background:#f6efe2}
 .academy-service-card:focus-visible .academy-service-arrow{background:#bc914b;color:#fff}
 @media(hover:hover) and (pointer:fine){.academy-services .academy-service-card:hover{transform:translateY(-5px);background:#f6efe2;border-color:#c6a36b}.academy-service-card:hover .academy-service-arrow{background:#bc914b;color:#fff}.academy-service-card:hover .academy-service-arrow svg{transform:translate(-2px,-2px)}}
-@media(max-width:700px){.academy-services .academy-card-grid{gap:24px}.academy-services .academy-service-card{padding:32px 32px 76px}.academy-services .academy-service-card .academy-card-copy h3{font-size:18px}}
+@media(max-width:700px){.academy-services .academy-card-grid{gap:24px}.academy-services .academy-service-card{padding:32px}.academy-services .academy-service-card .academy-card-copy h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.academy-services .academy-service-card:hover{transform:none}.academy-service-card:hover .academy-service-arrow svg{transform:none}}
 /* Purely progressive enhancements: no content is pre-hidden. */
 @media(prefers-reduced-motion:no-preference){html:has(.academy-site){scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){html:has(.academy-site){scroll-behavior:auto!important}}
+
+[dir=rtl] .academy-service-card .academy-service-arrow{align-self:flex-end}
