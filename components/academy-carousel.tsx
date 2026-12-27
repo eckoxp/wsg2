@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
-import {ChevronLeft,ChevronRight,Building2,UsersRound,LockKeyhole,Cctv,PawPrint,Search,ClipboardCheck,ShieldCheck,ArrowUpLeft} from 'lucide-react';
+import {ChevronLeft,ChevronRight,Building2,UsersRound,LockKeyhole,Cctv,PawPrint,Search,ClipboardCheck,ShieldCheck,ArrowUpLeft,ArrowLeft,ArrowRight} from 'lucide-react';
 import {pathFor,tr,type Locale} from '@/lib/catalog';
 
 function Dots({count,index,onChange,locale:l}:{count:number;index:number;onChange:(n:number)=>void;locale:Locale}){return <div className="academy-dots">{Array.from({length:count},(_,i)=><button key={i} className={index===i?'active':''} onClick={()=>onChange(i)} aria-label={tr(l,'عرض الشريحة ','Show slide ')+(i+1)} aria-current={index===i?'true':undefined}/>)}</div>;}
@@ -39,7 +39,7 @@ export function AcademyCarousel({locale:l,items,variant='cards'}:{locale:Locale;
       <div className="academy-card-copy"><h3>{item.title}</h3><p>{item.summary}</p></div>
       <span className="academy-service-arrow" aria-hidden="true"><ArrowUpLeft size={20} strokeWidth={1.7}/></span>
     </Link>:
-    <article key={item.href} className="academy-card">{item.image&&<Link className="academy-card-image" href={item.href}><img src={item.image} alt={item.title} loading="lazy"/></Link>}<div className="academy-card-copy"><h3><Link href={item.href}>{item.title}</Link></h3><p>{item.summary}</p><Link className="academy-read" href={item.href}>{tr(l,'تعرف على المزيد','Learn More')}</Link></div></article>)}
+    <Link key={item.href} href={item.href} draggable={false} className="academy-card academy-news-article">{item.image&&<span className="academy-card-image"><img src={item.image} alt="" loading="lazy"/></span>}<div className="academy-card-copy"><h3>{item.title}</h3><p>{item.summary}</p><span className="academy-news-arrow" aria-hidden="true">{l==='ar'?<ArrowLeft size={17} strokeWidth={1.65}/>:<ArrowRight size={17} strokeWidth={1.65}/>}</span></div></Link>)}
   </div>
   {count>1&&<Dots count={count} index={page} onChange={setIndex} locale={l}/>}
  </div>;
