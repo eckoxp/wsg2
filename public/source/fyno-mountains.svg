@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 740" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fbfaf7"/><stop offset="1" stop-color="#a9acac"/></linearGradient>
+ <linearGradient id="back" x2=".6" y2="1"><stop stop-color="#c9cac8"/><stop offset=".65" stop-color="#707b81"/><stop offset="1" stop-color="#a8aeab"/></linearGradient>
+ <linearGradient id="front" x2=".2" y2="1"><stop stop-color="#526370"/><stop offset=".65" stop-color="#243341"/><stop offset="1" stop-color="#142a3e"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#e9e8e4" stop-opacity="0"/><stop offset=".45" stop-color="#efeeeb" stop-opacity=".88"/><stop offset="1" stop-color="#d9d9d5" stop-opacity="0"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="25"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".035 .22" numOctaves="4" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".19"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V740H0Z"/>
+<g fill="url(#back)" filter="url(#grain)"><path d="M0 352 52 316 106 283 158 291 193 222 242 236 285 304 322 300 362 345 405 328 448 390 530 407 570 740H0Z"/><path d="M385 740 455 458 516 426 545 345 587 368 627 282 655 291 701 224 749 240 773 171 805 191 837 128 868 143 912 207 943 198 976 271 1031 309 1079 387 1136 414 1250 740Z"/><path d="M936 740 1008 375 1066 320 1100 262 1129 278 1156 226 1202 258 1225 313 1276 318 1324 380 1380 350 1422 401 1510 346 1600 296V740Z"/></g>
+<path fill="#e0ded8" opacity=".65" d="m837 128-37 142 34-35-25 77 61-62 15 89 28-29 100 84-56-106-29-81-60-64Z"/>
+<path fill="#495961" opacity=".5" d="m837 128-41 156-24-113-23 69-48-16-52 79-22-21-41 87-41-24-29 81 78-20 53-48 127-26 35-62Z"/>
+<path fill="url(#mist)" filter="url(#blur)" d="M0 315Q230 281 427 420T846 418T1600 315V531H0Z"/>
+<g filter="url(#grain)" fill="url(#front)"><path d="M0 459 84 421 155 393 247 412 320 456 393 482 464 518 552 527 636 583 728 740H0Z"/><path d="m1600 339-90 35-98 47-83 73-56 39-75 23-67 49-95 62-105 73h669Z"/></g>
+<path fill="#a8abaa" opacity=".2" d="M0 461 155 393 247 412 320 456 393 482 464 518 552 527 636 583 380 499 264 461 155 414Z"/>
+<path fill="url(#mist)" filter="url(#blur)" d="M0 510q330 80 600 24t550-6 450-47v165H0Z"/>
+<path fill="url(#mist)" opacity=".66" filter="url(#blur)" d="M0 656q400-35 800 5t800-7v86H0Z"/>
+</svg>
