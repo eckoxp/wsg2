@@ -192,3 +192,5 @@ html.academy-contrast .academy-site{--ac-navy:#080b12;--ac-ink:#080b12;--ac-gold
 @media(prefers-reduced-motion:reduce){html:has(.academy-site){scroll-behavior:auto!important}}
 
 [dir=rtl] .academy-service-card .academy-service-arrow{align-self:flex-end}
+@media(max-width:900px){.academy-site .academy-company-mark{display:none}}
+@media(max-width:900px){.academy-site .academy-tools .academy-search-toggle,.academy-site .academy-header .academy-search{display:none}}
