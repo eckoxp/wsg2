@@ -15,6 +15,7 @@ for(const locale of ['ar','en']){
       expect(r?.status(),suffix).toBe(200);
       await expect(page.locator('.academy-site')).toHaveAttribute('data-wsg-motion','ready',{timeout:10000});
       await expect(page.locator('main h1').first()).toBeVisible();
+      await expect(page.locator('main .fy-pill, main .academy-hero-pill')).toHaveCount(0);
       expect(await page.locator('html').getAttribute('dir')).toBe(locale==='ar'?'rtl':'ltr');
       await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
       await expect(page.locator('.academy-footer')).toBeVisible();

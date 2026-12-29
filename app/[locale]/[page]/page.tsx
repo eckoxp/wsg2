@@ -37,7 +37,6 @@ export default async function Page({params}:Props){
       <section className="fy-section fy-company-manifesto" aria-labelledby="fy-company-intro">
         <div className="fy-container fy-company-overview-grid">
           <div className="fy-company-overview-text">
-            <span className="fy-pill">{tx('من نحن','Who we are')}</span>
             <h2 id="fy-company-intro">{doc.heading||doc.title}</h2>
             {doc.intro&&<p className="fy-company-statement">{doc.intro}</p>}
             {intro&&<div className="fy-company-intro-html"><BodyText text={intro} html/></div>}
@@ -49,7 +48,7 @@ export default async function Page({params}:Props){
         </div>
       </section>
       {principles.length>0&&<section className="fy-section fy-company-principles" aria-labelledby="fy-company-principles-title">
-        <header className="fy-head"><span className="fy-pill">{tx('منهجنا','Our approach')}</span><h2 id="fy-company-principles-title">{tx('خبرة والتزام في كل مهمة','Expertise and commitment in every assignment')}</h2></header>
+        <header className="fy-head"><h2 id="fy-company-principles-title">{tx('خبرة والتزام في كل مهمة','Expertise and commitment in every assignment')}</h2></header>
         <div className="fy-container fy-company-card-grid">{principles.map(item=><article key={item.id} id={item.id} className="fy-company-card">
           <div className="fy-company-card-icon"><AboutTopicIcon title={item.title}/></div><h3>{item.title}</h3>
           <div className="fy-company-card-copy"><CompanyAboutText item={item}/></div>

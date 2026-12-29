@@ -20,7 +20,7 @@ const visualSelector=[
 const blockSelector=[
   '.academy-about p','.academy-about .academy-button','.academy-cta p','.academy-cta .academy-button',
   '.academy-protection-intro p','.academy-protection-link','.academy-footer-main > *',
-  '.fy-head p','.fy-head .fy-pill','.fy-stack-copy','.fy-tech-icon-art',
+  '.fy-head p','.fy-stack-copy','.fy-tech-icon-art',
   '.fy-company-overview-text > p','.fy-company-intro-html','.fy-company-actions',
   '.detail-prose .prose > p','.detail-prose .prose > ul','.detail-prose .prose > ol',
   '.contact-summary','.contact-panel-title','.contact-form label','.contact-form button',
